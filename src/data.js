@@ -4,6 +4,7 @@ import melsLanding from './mels-landing.jpg'
 import projEarthquake from './proj-earthquake.jpg'
 import projUndas from './proj-undas.jpg'
 import projAgro from './proj-agro.jpg'
+import projWaterleak from './proj-waterleak.png'
 import melsAppLogin from './849193688_1663489988562389_4433579383870432495_n.jpg'
 import projEvent from './proj-event.png'
 import moteApp from './849193688_3218257408360051_7830370643489432698_n.jpg'
@@ -100,6 +101,15 @@ export const portfolio = {
       stack: ['PHP', 'MySQL', 'Tailwind CSS'],
       image: projAgro,
       liveUrl: 'https://agro.matutumlms.com',
+    },
+    {
+      id: 'waterleak',
+      title: 'LeakGuard — Water Leak Detection & Alert System',
+      client: 'Schola de San Jose, Polomolok',
+      description: 'A monitoring system for detecting and tracking water leaks, with alerts and an admin dashboard.',
+      stack: ['PHP', 'MySQL', 'JavaScript'],
+      image: projWaterleak,
+      liveUrl: 'https://waterleak.matutumlms.com/login',
     },
     {
       id: 'events',
