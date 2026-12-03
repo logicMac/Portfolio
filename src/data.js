@@ -35,11 +35,23 @@ export const portfolio = {
   },
   experience: [
     {
-      id: 'codecollective',
-      period: 'June 2026 - Present',
-      organization: 'CodeCollective',
+      id: 'assetnexus',
+      period: 'October 2026 - Present',
+      organization: 'Asset Nexus',
+      role: 'Lead Developer & DevOps',
+      description: 'Absorbed as a regular team member after my internship. I continue leading development of the learning management system and maintaining the pipelines that ship it.',
+      highlights: [
+        'Plan features and guide technical decisions across the codebase.',
+        'Maintain the Docker-based development and deployment environment.',
+        'Maintain the GitHub Actions workflows used to build and deliver changes.',
+      ],
+    },
+    {
+      id: 'assetnexus-intern',
+      period: 'June 2026 - October 2026',
+      organization: 'Asset Nexus',
       role: 'Lead Developer & DevOps Intern',
-      description: 'I work on a learning management system across development and developer operations. Alongside leading its development work, I built two mobile applications, containerized the application, and automated the workflows used to build and deliver changes.',
+      description: 'I worked on a learning management system across development and developer operations. Alongside leading its development work, I built two mobile applications, containerized the application, and automated the workflows used to build and deliver changes.',
       highlights: [
         'Develop features for the learning management system and guide its technical implementation.',
         'Developed two mobile applications during the internship.',
@@ -154,7 +166,7 @@ export const portfolio = {
       downloadUrl: '', // Paste the APK link here; downloadPending shows a dimmed button until then
       downloadPending: true,
     },
-    { id: 'mobile-2', draft: true, title: 'CodeCollective app two', client: 'CodeCollective', description: '', stack: ['Flutter', 'Dart'], image: '', liveUrl: '' },
+    { id: 'mobile-2', draft: true, title: 'Asset Nexus app two', client: 'Asset Nexus', description: '', stack: ['Flutter', 'Dart'], image: '', liveUrl: '' },
   ],
   achievements: [
     {
@@ -167,7 +179,7 @@ export const portfolio = {
     {
       id: 'internship',
       title: 'DevOps Internship',
-      organization: 'CodeCollective',
+      organization: 'Asset Nexus',
       year: '2026',
       description: 'Lead developer role with hands-on experience in containerization, CI/CD automation, and mobile app development.',
     },
