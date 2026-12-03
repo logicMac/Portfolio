@@ -36,25 +36,13 @@ export const portfolio = {
   experience: [
     {
       id: 'assetnexus',
-      period: 'October 2026 - Present',
+      period: 'June 2026 - Present',
       organization: 'Asset Nexus',
-      role: 'Lead Developer & DevOps',
-      description: 'Absorbed as a regular team member after my internship. I continue leading development of the learning management system and maintaining the pipelines that ship it.',
+      role: 'Full Stack Developer & DevOps',
+      description: 'I lead development of a learning management system web platform across development and developer operations. Alongside the web platform, I built two mobile applications, containerized the application, and automated the workflows used to build and deliver changes.',
       highlights: [
-        'Plan features and guide technical decisions across the codebase.',
-        'Maintain the Docker-based development and deployment environment.',
-        'Maintain the GitHub Actions workflows used to build and deliver changes.',
-      ],
-    },
-    {
-      id: 'assetnexus-intern',
-      period: 'June 2026 - October 2026',
-      organization: 'Asset Nexus',
-      role: 'Lead Developer & DevOps Intern',
-      description: 'I worked on a learning management system across development and developer operations. Alongside leading its development work, I built two mobile applications, containerized the application, and automated the workflows used to build and deliver changes.',
-      highlights: [
-        'Develop features for the learning management system and guide its technical implementation.',
-        'Developed two mobile applications during the internship.',
+        'Develop features for the learning management system web platform and guide its technical implementation.',
+        'Developed two mobile applications for the platform.',
         'Containerize the application for a more consistent development and deployment process.',
         'Automate development workflows to reduce manual steps in delivery.',
       ],
@@ -177,11 +165,11 @@ export const portfolio = {
       description: 'Successfully delivered a comprehensive enrollment and learning management system with a mobile companion app.',
     },
     {
-      id: 'internship',
-      title: 'DevOps Internship',
+      id: 'assetnexus-role',
+      title: 'Full Stack Developer & DevOps',
       organization: 'Asset Nexus',
       year: '2026',
-      description: 'Lead developer role with hands-on experience in containerization, CI/CD automation, and mobile app development.',
+      description: 'Full stack developer role covering web development, containerization, CI/CD automation, and mobile app development.',
     },
     {
       id: 'client-work',
