@@ -107,7 +107,7 @@ export const portfolio = {
       title: 'LeakGuard — Water Leak Detection & Alert System',
       client: 'Schola de San Jose, Polomolok',
       description: 'A monitoring system for detecting and tracking water leaks, with alerts and an admin dashboard.',
-      stack: ['PHP', 'MySQL', 'JavaScript'],
+      stack: ['React', 'PHP', 'MySQL'],
       image: projWaterleak,
       liveUrl: 'https://waterleak.matutumlms.com/login',
     },
