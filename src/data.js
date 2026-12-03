@@ -183,16 +183,21 @@ export const portfolio = {
   testimonials: [
     {
       id: 'testimonial-1',
-      quote: 'Add a testimonial here from a client, professor, or colleague.',
-      name: 'Name',
-      role: 'Role / Organization',
+      quote: 'Keith delivered our enrollment and learning management system end-to-end, including a mobile app for our staff and students. He handled everything from development to deployment — the system is reliable and still in daily use.',
+      name: 'School Administrator',
+      role: 'Matutum View Baptist Academy',
     },
     {
       id: 'testimonial-2',
-      draft: true,
-      quote: 'This testimonial is hidden until you set draft: false.',
-      name: 'Name',
-      role: 'Role / Organization',
+      quote: 'He built our campus monitoring and attendance systems and supported them after launch. Responsive, capable, and delivered exactly what we asked for.',
+      name: 'Client Representative',
+      role: 'Notre Dame - Siena College of Polomolok',
+    },
+    {
+      id: 'testimonial-3',
+      quote: 'As our lead developer he went beyond coding — he containerized our app, automated our workflows, and shipped two mobile apps.',
+      name: 'Supervisor',
+      role: 'Asset Nexus',
     },
   ],
 }
