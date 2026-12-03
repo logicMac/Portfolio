@@ -42,6 +42,7 @@ export const portfolio = {
       description: 'I lead development of a learning management system web platform across development and developer operations. Alongside the web platform, I built two mobile applications, containerized the application, and automated the workflows used to build and deliver changes.',
       highlights: [
         'Develop features for the learning management system web platform and guide its technical implementation.',
+        'Worked on the Tupi Supreme activated carbon company website (tupisupreme.com).',
         'Developed two mobile applications for the platform.',
         'Containerize the application for a more consistent development and deployment process.',
         'Automate development workflows to reduce manual steps in delivery.',
