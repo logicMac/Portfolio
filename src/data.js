@@ -35,9 +35,9 @@ export const portfolio = {
   },
   experience: [
     {
-      id: 'assetnexus',
+      id: 'codecollective',
       period: 'June 2026 - Present',
-      organization: 'Asset Nexus',
+      organization: 'CodeCollective',
       role: 'Full Stack Developer & DevOps',
       description: 'I lead development of a learning management system web platform across development and developer operations. Alongside the web platform, I built two mobile applications, containerized the application, and automated the workflows used to build and deliver changes.',
       highlights: [
@@ -155,7 +155,7 @@ export const portfolio = {
       downloadUrl: '', // Paste the APK link here; downloadPending shows a dimmed button until then
       downloadPending: true,
     },
-    { id: 'mobile-2', draft: true, title: 'Asset Nexus app two', client: 'Asset Nexus', description: '', stack: ['Flutter', 'Dart'], image: '', liveUrl: '' },
+    { id: 'mobile-2', draft: true, title: 'CodeCollective app two', client: 'CodeCollective', description: '', stack: ['Flutter', 'Dart'], image: '', liveUrl: '' },
   ],
   achievements: [
     {
@@ -166,9 +166,9 @@ export const portfolio = {
       description: 'Successfully delivered a comprehensive enrollment and learning management system with a mobile companion app.',
     },
     {
-      id: 'assetnexus-role',
+      id: 'codecollective-role',
       title: 'Full Stack Developer & DevOps',
-      organization: 'Asset Nexus',
+      organization: 'CodeCollective',
       year: '2026',
       description: 'Full stack developer role covering web development, containerization, CI/CD automation, and mobile app development.',
     },
@@ -197,7 +197,7 @@ export const portfolio = {
       id: 'testimonial-3',
       quote: 'As our lead developer he went beyond coding — he containerized our app, automated our workflows, and shipped two mobile apps.',
       name: 'Supervisor',
-      role: 'Asset Nexus',
+      role: 'CodeCollective',
     },
   ],
 }
