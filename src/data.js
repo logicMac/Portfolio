@@ -5,6 +5,7 @@ import projEarthquake from './proj-earthquake.jpg'
 import projUndas from './proj-undas.jpg'
 import projAgro from './proj-agro.jpg'
 import projWaterleak from './proj-waterleak.png'
+import projRiverranch from './proj-riverranch.png'
 import melsAppLogin from './849193688_1663489988562389_4433579383870432495_n.jpg'
 import projEvent from './proj-event.png'
 import moteApp from './849193688_3218257408360051_7830370643489432698_n.jpg'
@@ -110,6 +111,15 @@ export const portfolio = {
       stack: ['React', 'PHP', 'MySQL'],
       image: projWaterleak,
       liveUrl: 'https://waterleak.matutumlms.com/login',
+    },
+    {
+      id: 'riverranch',
+      title: 'River Ranch — Cottage Booking System',
+      client: 'River Ranch',
+      description: 'A booking platform for a cottage resort: date availability checks, pricing, guest accounts, and reservations.',
+      stack: ['React', 'MySQL', 'Tailwind CSS', 'JavaScript'],
+      image: projRiverranch,
+      liveUrl: 'https://riverranch.gt.tc/',
     },
     {
       id: 'events',
