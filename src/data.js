@@ -23,7 +23,7 @@ export const portfolio = {
   formEndpoint: '', // Optional: your Formspree or Web3Forms-compatible endpoint
   githubUsername: 'logicMac',
   socials: {
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/in/mac-lovell-keith-ates-ba2573321/',
     facebook: '',
   },
   stack: {
