@@ -316,14 +316,14 @@ function ContributionGraph({ username }) {
   return <div className={styles.graphPanel}>
     <div className={styles.panelTop}><span>CONTRIBUTION CALENDAR</span><span>{calendar ? 'PUBLIC + PRIVATE' : 'LAST 12 MONTHS'}</span></div>
     {calendar ? <>
-      <div className={styles.graphSummary}><strong>{calendar.total.toLocaleString()}</strong><span>contributions in the last year</span></div>
-      <div className={styles.graphBody} role="img" aria-label={`${calendar.total.toLocaleString()} GitHub contributions in the last year, including private contributions`}>
+      <div className={styles.graphSummary}><strong>{calendar.total.toLocaleString()}</strong><span>{calendar.metric === 'commits' ? 'commits' : 'contributions'} in the last year</span></div>
+      <div className={styles.graphBody} role="img" aria-label={`${calendar.total.toLocaleString()} GitHub ${calendar.metric === 'commits' ? 'commits' : 'contributions'} in the last year, including private activity`}>
         <div className={styles.graphWeeks} aria-hidden="true">{weeks.map((week, index) => <div className={styles.graphWeek} key={week[0]?.date || index}><span className={styles.graphMonth}>{monthLabels[index]}</span><div className={styles.graphDays}>{week.map((day) => <span key={day.date} className={styles.graphDay} data-level={contributionLevels[day.level] ?? 0} title={`${day.date}: ${day.count} contribution${day.count === 1 ? '' : 's'}`} />)}</div></div>)}</div>
       </div>
       <div className={styles.graphFooter}><span>Updated {new Date(calendar.generatedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}{status !== 'ready' ? ' (saved copy)' : ''}</span><span className={styles.graphLegend}>Less {[0, 1, 2, 3, 4].map((level) => <i key={level} data-level={level} />)} More</span></div>
       {(status === 'error' || status === 'missing') && <p className={styles.graphError} role="status">Latest contribution snapshot is unavailable. Showing the last saved copy.</p>}
     </> : status === 'loading' ? <div className={styles.graphSkeleton} aria-label="Loading contribution calendar" /> : <p className={styles.graphError} role="status">{status === 'missing' ? 'Private-inclusive contributions are not configured yet. Add the GitHub Actions secret and run the contribution workflow.' : 'Contribution calendar is unavailable right now.'} <a href={`https://github.com/${username}`} target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></p>}
-    <p className={styles.graphNote}>When connected, counts include eligible commits and other GitHub contributions. Private repository names are never displayed.</p>
+    <p className={styles.graphNote}>When connected, the total counts commits across public and private repositories. Private repository names are never displayed.</p>
   </div>
 }
 

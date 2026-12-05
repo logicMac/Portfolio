@@ -7,16 +7,21 @@ test('reads the configured username without treating placeholder brackets as a u
   assert.throws(() => readUsername("githubUsername: '[GITHUB_USERNAME]',"), /Set githubUsername/)
 })
 
-test('preserves GitHub totals and private-inclusive daily counts without repository details', () => {
+test('reports commit totals including private commits without repository details', () => {
   const snapshot = buildSnapshot({
-    totalContributions: 1455,
-    weeks: [{ contributionDays: [{ date: '2026-10-19', contributionCount: 12, contributionLevel: 'FOURTH_QUARTILE' }] }],
+    totalCommitContributions: 1400,
+    restrictedContributionsCount: 55,
+    contributionCalendar: {
+      weeks: [{ contributionDays: [{ date: '2026-10-19', contributionCount: 12, contributionLevel: 'FOURTH_QUARTILE' }] }],
+    },
   }, 'logicMac', '2026-10-19T00:00:00.000Z')
   assert.equal(snapshot.total, 1455)
+  assert.equal(snapshot.metric, 'commits')
   assert.deepEqual(snapshot.weeks[0][0], { date: '2026-10-19', count: 12, level: 'FOURTH_QUARTILE' })
   assert.equal(JSON.stringify(snapshot).includes('repository'), false)
 })
 
 test('rejects malformed contribution data rather than publishing a misleading graph', () => {
-  assert.throws(() => buildSnapshot({ totalContributions: 10, weeks: [{ contributionDays: [{ date: 'bad', contributionCount: -1, contributionLevel: 'NONE' }] }] }, 'logicMac', ''), /invalid contribution day/)
+  assert.throws(() => buildSnapshot({ totalCommitContributions: 10, restrictedContributionsCount: 0, contributionCalendar: { weeks: [{ contributionDays: [{ date: 'bad', contributionCount: -1, contributionLevel: 'NONE' }] }] } }, 'logicMac', ''), /invalid contribution day/)
+  assert.throws(() => buildSnapshot({ contributionCalendar: { weeks: [{ contributionDays: [{ date: '2026-10-19', contributionCount: 1, contributionLevel: 'FIRST_QUARTILE' }] }] } }, 'logicMac', ''), /invalid commit total/)
 })

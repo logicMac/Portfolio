@@ -11,10 +11,17 @@ export function readUsername(source) {
   return username
 }
 
-export function buildSnapshot(calendar, username, generatedAt) {
-  if (!Number.isInteger(calendar?.totalContributions) || !Array.isArray(calendar?.weeks) || !calendar.weeks.length) {
+export function buildSnapshot(collection, username, generatedAt) {
+  const calendar = collection?.contributionCalendar
+  if (!Array.isArray(calendar?.weeks) || !calendar.weeks.length) {
     throw new Error('GitHub returned an invalid contribution calendar.')
   }
+  const publicCommits = collection?.totalCommitContributions
+  const restrictedCommits = collection?.restrictedContributionsCount
+  if (!Number.isInteger(publicCommits) || !Number.isInteger(restrictedCommits)) {
+    throw new Error('GitHub returned an invalid commit total.')
+  }
+  const total = publicCommits + restrictedCommits
   const weeks = calendar.weeks.map((week) => {
     if (!Array.isArray(week.contributionDays)) throw new Error('GitHub returned an invalid contribution week.')
     return week.contributionDays.map((day) => {
@@ -24,7 +31,7 @@ export function buildSnapshot(calendar, username, generatedAt) {
       return { date: day.date, count: day.contributionCount, level: day.contributionLevel }
     })
   })
-  return { username, generatedAt, total: calendar.totalContributions, weeks }
+  return { username, generatedAt, total, metric: 'commits', weeks }
 }
 
 async function main() {
@@ -42,8 +49,9 @@ async function main() {
         viewer {
           login
           contributionsCollection(from: $from, to: $to) {
+            totalCommitContributions
+            restrictedContributionsCount
             contributionCalendar {
-              totalContributions
               weeks { contributionDays { date contributionCount contributionLevel } }
             }
           }
@@ -58,11 +66,11 @@ async function main() {
   if (result.data?.viewer?.login?.toLowerCase() !== username.toLowerCase()) {
     throw new Error('The token must belong to the portfolio GitHub account to include private contributions.')
   }
-  const snapshot = buildSnapshot(result.data?.viewer?.contributionsCollection?.contributionCalendar, username, to.toISOString())
+  const snapshot = buildSnapshot(result.data?.viewer?.contributionsCollection, username, to.toISOString())
   const output = path.join(root, 'public/github-contributions.json')
   await mkdir(path.dirname(output), { recursive: true })
   await writeFile(output, `${JSON.stringify(snapshot)}\n`)
-  console.log(`Saved ${snapshot.total} contributions for ${username} (${snapshot.weeks.length} weeks).`)
+  console.log(`Saved ${snapshot.total} commits for ${username} (${snapshot.weeks.length} weeks).`)
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
